@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecuScan — Security Audit Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__dot"></span>
+            <span class="topbar__title">SecurityPulse</span>
+        </div>
+        <span class="topbar__subtitle">// system vulnerability dashboard</span>
+    </header>
+
+    <main class="grid">
+
+        <section class="card" id="card-password" data-state="idle">
+            <div class="card__header">
+                <h2 class="card__title">01. Password Strength</h2>
+                <span class="card__badge" id="password-badge">—</span>
+            </div>
+
+            <div class="card__body">
+                <div class="input-group">
+                    <input
+                        type="password"
+                        id="password-input"
+                        placeholder="Type a password to analyze..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="toggle-password" class="btn-icon" aria-label="Show password">👁</button>
+                </div>
+
+                <div class="strength-bar">
+                    <div class="strength-bar__fill" id="password-fill"></div>
+                </div>
+
+                <div class="metrics" id="password-metrics">
+                    <div class="metric"><span class="metric__label">Lowercase</span><span class="metric__value" id="metric-lower">0</span></div>
+                    <div class="metric"><span class="metric__label">Uppercase</span><span class="metric__value" id="metric-upper">0</span></div>
+                    <div class="metric"><span class="metric__label">Numbers</span><span class="metric__value" id="metric-numbers">0</span></div>
+                    <div class="metric"><span class="metric__label">Special</span><span class="metric__value" id="metric-special">0</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="card-system" data-state="idle">
+            <div class="card__header">
+                <h2 class="card__title">02. System Updates</h2>
+                <span class="card__badge" id="system-badge">—</span>
+            </div>
+
+            <div class="card__body">
+                <p class="card__hint">Scans installed packages for pending security updates.</p>
+
+                <button type="button" id="scan-system" class="btn-primary">
+                    Run scan
+                </button>
+
+                <div class="result-block" id="system-result" hidden>
+                    <div class="result-row">
+                        <span>Pending updates</span>
+                        <strong id="system-count">0</strong>
+                    </div>
+                    <ul class="package-list" id="system-packages"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="card-user" data-state="idle">
+            <div class="card__header">
+                <h2 class="card__title">03. User Practices</h2>
+                <span class="card__badge" id="user-badge">—</span>
+            </div>
+
+            <div class="card__body">
+                <p class="card__hint">Self-reported — answer honestly for an accurate score.</p>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk-shares-password">
+                    <span>I share my password with others</span>
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk-clicks-links">
+                    <span>I click links from unknown senders</span>
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk-locks-screen" checked>
+                    <span>I lock my screen when away</span>
+                </label>
+
+                <button type="button" id="scan-user" class="btn-primary">
+                    Evaluate
+                </button>
+
+                <div class="result-block" id="user-result" hidden>
+                    <div class="result-row">
+                        <span>safety score</span>
+                        <strong id="user-score">0</strong>/100
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>No data leaves your machine. All checks run locally via your own Flask backend.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
