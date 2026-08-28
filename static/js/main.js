@@ -46,8 +46,17 @@ document.getElementById("toggle-password").addEventListener("click", () => {
 });
 
 
+
 const systemCard = document.getElementById("card-system");
 const scanSystemBtn = document.getElementById("scan-system");
+
+function updateCheckRow(elementId, checkResult) {
+    const badge = document.getElementById(elementId);
+    const status = checkResult.status || "Unknown";
+    badge.textContent = status;
+    badge.dataset.status = status === "Secure" ? "good" : "bad";
+    return status === "Secure";
+}
 
 scanSystemBtn.addEventListener("click", async () => {
     scanSystemBtn.disabled = true;
@@ -56,12 +65,16 @@ scanSystemBtn.addEventListener("click", async () => {
     const response = await fetch("/check_system", { method: "POST" });
     const result = await response.json();
 
-    document.getElementById("system-badge").textContent = result.status;
-    document.getElementById("system-count").textContent = result.pending_updates;
+    const updatesOk = updateCheckRow("check-updates-badge", result.updates);
+    const firewallOk = updateCheckRow("check-firewall-badge", result.firewall);
+    const encryptionOk = updateCheckRow("check-encryption-badge", result.encryption);
+    const adminOk = updateCheckRow("check-admin-badge", result.admin_accounts);
+
+    document.getElementById("system-count").textContent = result.updates.pending_updates;
 
     const list = document.getElementById("system-packages");
     list.innerHTML = "";
-    (result.packages || []).forEach((pkg) => {
+    (result.updates.packages || []).forEach((pkg) => {
         const li = document.createElement("li");
         li.textContent = pkg;
         list.appendChild(li);
@@ -69,13 +82,9 @@ scanSystemBtn.addEventListener("click", async () => {
 
     document.getElementById("system-result").hidden = false;
 
-    if (result.status === "Secure") {
-        systemCard.dataset.state = "good";
-    } else if (result.status === "Action Required") {
-        systemCard.dataset.state = "bad";
-    } else {
-        systemCard.dataset.state = "warn";
-    }
+    const allSecure = updatesOk && firewallOk && encryptionOk && adminOk;
+    document.getElementById("system-badge").textContent = allSecure ? "Secure" : "Action Required";
+    systemCard.dataset.state = allSecure ? "good" : "bad";
 
     scanSystemBtn.disabled = false;
     scanSystemBtn.textContent = "Run scan";
@@ -91,6 +100,9 @@ scanUserBtn.addEventListener("click", async () => {
         shares_password: document.getElementById("chk-shares-password").checked,
         clicks_unknown_links: document.getElementById("chk-clicks-links").checked,
         locks_screen: document.getElementById("chk-locks-screen").checked,
+        stores_passwords_plain_text: document.getElementById("chk-plain-text-passwords").checked,
+        uses_unknown_usb: document.getElementById("chk-unknown-usb").checked,
+        no_identity_verification: document.getElementById("chk-no-identity-check").checked,
     };
 
     const response = await fetch("/check_users", {

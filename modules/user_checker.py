@@ -1,18 +1,18 @@
 def check_user_practices(responses):
-
-    """Calcule un score de risque utilisateur en fonction de ses réponses (dict).
-
-    Exemple d'entrées : {'shares_password': False, 'clicks_unknown_links':
-    False, 'locks_screen': True}
-    """
     score = 100
 
     if responses.get("shares_password"):
-        score -= 35
-    if responses.get("clicks_unknown_links"):
-        score -= 40
-    if not responses.get("locks_screen"):
         score -= 25
+    if responses.get("clicks_unknown_links"):
+        score -= 25
+    if not responses.get("locks_screen"):
+        score -= 15
+    if responses.get("stores_passwords_plain_text"):
+        score -= 20
+    if responses.get("uses_unknown_usb"):
+        score -= 20
+    if responses.get("no_identity_verification"):
+        score -= 15
 
     score = max(0, score)
 
@@ -26,4 +26,9 @@ def check_user_practices(responses):
         level = "High Risk"
         color = "#e74c3c"
 
-    return {"user_score": score, "risk_level": level, "color": color, "method": "self-reported"}
+    return {
+        "user_score": score,
+        "risk_level": level,
+        "color": color,
+        "method": "self-reported",
+    }

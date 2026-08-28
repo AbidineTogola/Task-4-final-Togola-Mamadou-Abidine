@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SecuScan — Security Audit Dashboard</title>
+    <title>SecuPulse — Security Audit Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -13,7 +13,7 @@
     <header class="topbar">
         <div class="topbar__brand">
             <span class="topbar__dot"></span>
-            <span class="topbar__title">SecurityPulse</span>
+            <span class="topbar__title">SecuPulse</span>
         </div>
         <span class="topbar__subtitle">// system vulnerability dashboard</span>
     </header>
@@ -52,19 +52,37 @@
 
         <section class="card" id="card-system" data-state="idle">
             <div class="card__header">
-                <h2 class="card__title">02. System Updates</h2>
+                <h2 class="card__title">02. System Audit</h2>
                 <span class="card__badge" id="system-badge">—</span>
             </div>
 
             <div class="card__body">
-                <p class="card__hint">Scans installed packages for pending security updates.</p>
+                <p class="card__hint">Scans updates, firewall, disk encryption and admin accounts.</p>
 
                 <button type="button" id="scan-system" class="btn-primary">
                     Run scan
                 </button>
 
                 <div class="result-block" id="system-result" hidden>
-                    <div class="result-row">
+
+                    <div class="check-row">
+                        <span class="check-row__label">Updates</span>
+                        <span class="check-row__badge" id="check-updates-badge">—</span>
+                    </div>
+                    <div class="check-row">
+                        <span class="check-row__label">Firewall</span>
+                        <span class="check-row__badge" id="check-firewall-badge">—</span>
+                    </div>
+                    <div class="check-row">
+                        <span class="check-row__label">Disk encryption</span>
+                        <span class="check-row__badge" id="check-encryption-badge">—</span>
+                    </div>
+                    <div class="check-row">
+                        <span class="check-row__label">Admin accounts</span>
+                        <span class="check-row__badge" id="check-admin-badge">—</span>
+                    </div>
+
+                    <div class="result-row" style="margin-top: 0.75rem;">
                         <span>Pending updates</span>
                         <strong id="system-count">0</strong>
                     </div>
@@ -94,6 +112,18 @@
                     <input type="checkbox" id="chk-locks-screen" checked>
                     <span>I lock my screen when away</span>
                 </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk-plain-text-passwords">
+                    <span>I store passwords in plain text (notes, sticky notes, files)</span>
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk-unknown-usb">
+                    <span>I plug in USB drives from unknown sources</span>
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk-no-identity-check">
+                    <span>I act on urgent requests without verifying the sender's identity</span>
+                </label>
 
                 <button type="button" id="scan-user" class="btn-primary">
                     Evaluate
@@ -101,7 +131,7 @@
 
                 <div class="result-block" id="user-result" hidden>
                     <div class="result-row">
-                        <span>safety score</span>
+                        <span>Risk score</span>
                         <strong id="user-score">0</strong>/100
                     </div>
                 </div>
