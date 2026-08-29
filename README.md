@@ -25,7 +25,7 @@ Built as the final project of a remote cybersecurity internship at **Decodelabs*
 
 ## Real machine audit
 
-Beyond the dashboard, this project includes an actual security audit of the author's own machine, as required by the internship brief. Three confirmed vulnerabilities were found, two were remediated, and one was documented as a recommendation. Full findings, remediation steps and before/after proof are in [`vulnerability_report.docx`](./vulnerability_report.docx).
+Beyond the dashboard, this project includes an actual security audit of the author's own machine, as required by the internship brief. Three confirmed vulnerabilities were found, two were remediated, and one was documented as a recommendation. Full findings, remediation steps and before/after proof are in [`vulnerability_report.pdf`](./vulnerability_report.pdf) (also available as [`.docx`](./vulnerability_report.docx)).
 
 | Finding | Status |
 |---|---|
@@ -118,4 +118,4 @@ Flask will start a local development server and print the URL to open in your br
 
 ## Author
 
-Mamadou Abidine Togola
+Mamadou Abidine Togola 
